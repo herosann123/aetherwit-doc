@@ -1,20 +1,20 @@
 # aetherwit-doc
 
-Aetherwit（以太智创）单页 A4 版式 Agent Skill：把用户已有的内容套进纸感底色、细线栅格、衬线标题、品牌标志页眉的页面外壳，输出一页可打印的 HTML。
+Aetherwit（以太智创）A4 版式 Agent Skill：把用户已有的内容套进纸感底色、细线栅格、衬线标题、品牌标志页眉的页面外壳，输出可打印的 HTML。内容一页放得下就一页，放不下自动拆成多页。
 
-只做排版，不改写、不扩写、不新增页面。
+只做排版，不改写、不扩写、不新增章节。
 
 ## 内容
 
 | 文件 | 用途 |
 | --- | --- |
 | `SKILL.md` | Skill 定义：硬规则、视觉规格、构建与自检流程 |
-| `assets/boilerplate.html` | 单页起点，替换占位文字即可 |
+| `assets/boilerplate.html` | 起始页模板，替换占位文字即可；多页时复制 `.page` 块 |
 | `assets/aetherwit.css` | 唯一样式源，构建时整段内联进 `<style>` |
 | `assets/logo.svg` | 官方标志（`currentColor`），内联到页眉 |
 | `assets/logo-nearblack.svg` | 官方原文件：近黑，浅底 |
 | `assets/logo-etherwhite.svg` | 官方原文件：Ether White，暗底 |
-| `references/components.md` | 单页零件与现成 HTML 片段 |
+| `references/components.md` | 可用零件与现成 HTML 片段 |
 
 ## 安装
 
@@ -33,7 +33,7 @@ git clone https://github.com/herosann123/aetherwit-doc.git ~/.claude/skills/aeth
 
 ## 使用
 
-在会话中提出「用 aetherwit-doc 版式把这页内容排版」或直接 `/aetherwit-doc`，提供原文内容即可得到一页 A4 HTML；Chrome 打印（或 headless `--print-to-pdf`）即得 PDF。
+在会话中提出「用 aetherwit-doc 版式把这页内容排版」或直接 `/aetherwit-doc`，提供原文内容即可得到 A4 HTML（一页或多页）；Chrome 打印（或 headless `--print-to-pdf`）即得 PDF。
 
 ## 设计要点
 
